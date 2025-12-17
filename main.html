@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Inventario</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilomain.css">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-boxes"></i>
+                <h1>Mí Inventario</h1>
+            </div>
+            <button class="toggle-btn" id="toggleSidebar">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <!-- Sección 1.0 -->
+            <div class="nav-section">
+              
+                <ul class="nav-list">
+                  
+
+                    <li class="nav-item has-submenu" id="inventarioMenu">
+                        <a href="#" class="nav-link active">
+                            <i class="fas fa-check-square"></i>
+                            <span>Inventario</span>
+                        </a>
+                        <ul class="nav-submenu" id="inventarioSubmenu">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Agregar Productos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Ver Productos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-edit"></i>
+                                    <span>Editar Productos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-trash-alt"></i>
+                                    <span>Eliminar Productos</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item has-submenu" id="ventasMenu">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-check-square"></i>
+                            <span>Ventas</span>
+                        </a>
+                        <ul class="nav-submenu" id="ventasSubmenu">
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-search"></i>
+                                    <span>Buscar por fecha</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-eye"></i>
+                                    <span>Ver Productos</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="fas fa-edit"></i>
+                                    <span>Editar Productos</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Sección 2.0.0 -->
+            <div class="nav-section">
+                <div class="nav-section-title">2.0.0</div>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <div class="section-actions" align="center">
+                            <button  onclick="logout()">Cerrar Sesión</button>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-title">
+                <h2>Dashboard de Inventario</h2>
+            </div>
+
+            <div class="header-actions">
+                <div class="user-profile">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">Administrador</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido de la página -->
+        <div class="page-content">
+            <!-- Cards de resumen -->
+            <div class="dashboard-cards">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Productos Totales</h3>
+                        <i class="fas fa-box card-icon"></i>
+                    </div>
+                    <div class="card-value">1,248</div>
+                    <div class="card-footer">+12% respecto al mes anterior</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Ventas del Mes</h3>
+                        <i class="fas fa-chart-line card-icon"></i>
+                    </div>
+                    <div class="card-value">$42,580</div>
+                    <div class="card-footer">+8% respecto al mes anterior</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Productos Bajos</h3>
+                        <i class="fas fa-exclamation-triangle card-icon"></i>
+                    </div>
+                    <div class="card-value">24</div>
+                    <div class="card-footer">Necesitan reabastecimiento</div>
+                </div>
+            </div>
+
+            <!-- Lista de tareas -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3 class="section-title"><i class="fas fa-tasks"></i> Tareas Pendientes</h3>
+                    <div class="section-actions">
+                        <button id="addTaskBtn">Agregar Tarea</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-checklist">
+                    <!-- Tareas de la sección 1.0 -->
+                    <div class="checklist-item">
+                        <input type="checkbox" id="task1">
+                        <label for="task1" class="checklist-label">Disbiscard</label>
+                    </div>
+
+                    <div class="checklist-item checked">
+                        <input type="checkbox" id="task2" checked>
+                        <label for="task2" class="checklist-label">Inventario</label>
+                    </div>
+
+                    <div class="checklist-item checked">
+                        <input type="checkbox" id="task3" checked>
+                        <label for="task3" class="checklist-label">Ventas</label>
+                    </div>
+
+                    <!-- Tareas de la sección 2.0.0 -->
+                    <div class="checklist-item">
+                        <input type="checkbox" id="task4">
+                        <label for="task4" class="checklist-label">Cerrar Saldo</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h3 class="section-title"><i class="fas fa-info-circle"></i> Información del Sistema</h3>
+                </div>
+
+                <p>Bienvenido al sistema de gestión de inventario. Aquí puedes:</p>
+                <ul style="margin-top: 15px; margin-left: 20px; line-height: 1.8;">
+                    <li>Gestionar productos (agregar, ver, editar, eliminar)</li>
+                    <li>Controlar ventas y buscar por fecha</li>
+                    <li>Realizar seguimiento de tareas pendientes</li>
+                    <li>Monitorear el estado del inventario</li>
+                    <li>Cerrar saldos al final del período</li>
+                </ul>
+
+                <div
+                    style="margin-top: 25px; padding: 15px; background-color: rgba(183, 28, 28, 0.1); border-radius: 8px; border-left: 4px solid var(--accent-red);">
+                    <p><strong>Nota:</strong> El sidebar se puede colapsar haciendo clic en el botón <i
+                            class="fas fa-chevron-left"></i>. Las secciones "Inventario" y "Ventas" son desplegables.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Toggle sidebar
+        const toggleSidebarBtn = document.getElementById('toggleSidebar');
+        const sidebar = document.getElementById('sidebar');
+
+        toggleSidebarBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+
+            // Cambiar icono del botón
+            const icon = toggleSidebarBtn.querySelector('i');
+            if (sidebar.classList.contains('collapsed')) {
+                icon.classList.remove('fa-chevron-left');
+                icon.classList.add('fa-chevron-right');
+            } else {
+                icon.classList.remove('fa-chevron-right');
+                icon.classList.add('fa-chevron-left');
+            }
+        });
+
+        // Menús desplegables
+        const inventarioMenu = document.getElementById('inventarioMenu');
+        const inventarioSubmenu = document.getElementById('inventarioSubmenu');
+        const ventasMenu = document.getElementById('ventasMenu');
+        const ventasSubmenu = document.getElementById('ventasSubmenu');
+
+        inventarioMenu.addEventListener('click', (e) => {
+            e.preventDefault();
+            inventarioMenu.classList.toggle('open');
+            inventarioSubmenu.classList.toggle('open');
+
+            // Cerrar el otro menú si está abierto
+            if (ventasMenu.classList.contains('open') && inventarioMenu !== ventasMenu) {
+                ventasMenu.classList.remove('open');
+                ventasSubmenu.classList.remove('open');
+            }
+        });
+
+        ventasMenu.addEventListener('click', (e) => {
+            e.preventDefault();
+            ventasMenu.classList.toggle('open');
+            ventasSubmenu.classList.toggle('open');
+
+            // Cerrar el otro menú si está abierto
+            if (inventarioMenu.classList.contains('open') && ventasMenu !== inventarioMenu) {
+                inventarioMenu.classList.remove('open');
+                inventarioSubmenu.classList.remove('open');
+            }
+        });
+
+        // Manejo de checkboxes
+        const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function () {
+                const checklistItem = this.closest('.checklist-item');
+                if (this.checked) {
+                    checklistItem.classList.add('checked');
+                } else {
+                    checklistItem.classList.remove('checked');
+                }
+            });
+        });
+
+        // Botón agregar tarea
+        const addTaskBtn = document.getElementById('addTaskBtn');
+        addTaskBtn.addEventListener('click', function () {
+            const taskList = document.querySelector('.dashboard-checklist');
+            const taskCount = taskList.children.length + 1;
+
+            const newTask = document.createElement('div');
+            newTask.className = 'checklist-item';
+            newTask.innerHTML = `
+                <input type="checkbox" id="task${taskCount}">
+                <label for="task${taskCount}" class="checklist-label">Nueva tarea ${taskCount}</label>
+            `;
+
+            taskList.appendChild(newTask);
+
+            // Agregar evento al nuevo checkbox
+            newTask.querySelector('input').addEventListener('change', function () {
+                if (this.checked) {
+                    newTask.classList.add('checked');
+                } else {
+                    newTask.classList.remove('checked');
+                }
+            });
+
+            // Mostrar mensaje
+            alert(`Tarea "Nueva tarea ${taskCount}" agregada a la lista`);
+        });
+
+        // Navegación activa
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (!this.closest('.has-submenu')) {
+                    e.preventDefault();
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Cerrar submenús cuando el sidebar se colapse
+        sidebar.addEventListener('transitionend', function () {
+            if (sidebar.classList.contains('collapsed')) {
+                inventarioMenu.classList.remove('open');
+                inventarioSubmenu.classList.remove('open');
+                ventasMenu.classList.remove('open');
+                ventasSubmenu.classList.remove('open');
+            }
+        });
+    </script>
+
+     <script src="js/firebase-app.js"></script>
+    <script src="js/firebase-auth.js"></script>
+    <script src="js/conexion.js"></script>
+    <script src="js/log.js"></script>
+</body>
+
+</html>

@@ -1,20 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login con Fondo Degradado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilo.css">
 </head>
+
 <body>
-    <table>
-        <tr>
-            <td>Row 1, Cell 1</td>
-            <td>Row 1, Cell 2</td>
-        </tr>
-        <tr>
-            <td>Row 2, Cell 1</td>
-            <td>Row 2, Cell 2</td>
-        </tr>
-    </table>
+    <div class="bg-decoration">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <div class="login-card">
+        <div class="logo">
+            <i class="fas fa-user-lock"></i>
+            <h1>Iniciar Sesión</h1>
+        </div>
+
+        <form id="loginForm" >
+            <div class="input-group">
+                <label for="email"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                <div class="input-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password"><i class="fas fa-key"></i> Contraseña</label>
+                <div class="input-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="remember">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Recordarme</label>
+                </div>
+                <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="button" onclick="login()" class="login-button">
+                <i class="fas fa-sign-in-alt"></i> Entrar
+            </button>
+
+        </form>
+    </div>
+
+    <div class="footer">
+        &copy; 2023 Sistema de Login. Todos los derechos reservados.
+    </div>
+
+    <script src="js/firebase-app.js"></script>
+    <script src="js/firebase-auth.js"></script>
+    <script src="js/conexion.js"></script>
+    <script src="js/log.js"></script>
+
 </body>
+
 </html>
